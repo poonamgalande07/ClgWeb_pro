@@ -1,145 +1,160 @@
-import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom';
-import './Header.css'
-import mit from '../../assets/mit.png'
-import { MdOutlineMenu } from "react-icons/md";
-import { RiArrowDropDownLine } from "react-icons/ri";
-
-import { BsFillCartFill } from "react-icons/bs";
-import { FiShoppingCart } from 'react-icons/fi'
-import { FaRegUser,FaRegAddressBook  } from "react-icons/fa";
-import { LuClipboardList } from "react-icons/lu";
-import { IoSettingsOutline } from "react-icons/io5";``
-import { RiLogoutBoxRLine } from "react-icons/ri";
-import { FaPhoneVolume } from "react-icons/fa6";
-import Login from '../../Pages/profile/Login';
-import Signup from '../../Pages/profile/Singup';
 
 
-const Header= () => {
-  const [showLogin , setShowLogin] = useState(false);
-  const [showSignup , setShowSignup] = useState(false);
-   const [sticky, setSticky] = useState(false);
-   useEffect(() => {
-     window.addEventListener('scroll', () => {
-       window.scrollY > 50 ? setSticky(true) : setSticky(false);
-     })
-   }, []);
+// export default Header;
+// ------------------------
+import React, { useEffect, useState, useRef } from "react";
+import { Link } from "react-router-dom";
+import "./Header.css";
+import mit from "../../assets/mit.png";
+import { MdOutlineMenu, MdOutlineNoteAlt } from "react-icons/md";
+import { FaPhoneVolume, FaRegUser, FaUser, FaBars } from "react-icons/fa6";
+import { RiLogoutBoxLine } from "react-icons/ri";
+import Auth_Model from "../../Pages/profile/Auth_Model";
 
+import { RiRegisteredLine } from "react-icons/ri";
+
+
+
+const Header = () => {
+  const [sticky, setSticky] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
-   const toggleMenu = () => {
-     mobileMenu ? setMobileMenu(false) : setMobileMenu(true);
-   }
-   const [isEventOpen, setIsEventOpen] = useState(false);
-   const [isStaffOpen, setIsStaffOpen] = useState(false);
- 
-   const handleLoginClick = () => {
-    setShowLogin(true);
+  const [showAuthPopup, setShowAuthPopup] = useState(false);
+  const [user, setUser] = useState(null);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    window.addEventListener("scroll", () => setSticky(window.scrollY > 50));
+
+    const fetchUserProfile = async () => {
+      const token = localStorage.getItem("token");
+      if (token) {
+        try {
+          const response = await fetch("http://localhost:7667/api/users/profile", {
+        
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          if (!response.ok) throw new Error("Failed to fetch user profile");
+
+          const data = await response.json();
+          setUser(data);
+          localStorage.setItem("user", JSON.stringify(data));
+          
+        } catch (error) {
+          console.error("Error fetching user profile:", error);
+          localStorage.removeItem("user");
+          localStorage.removeItem("token");
+        }
+      }
+    };
+
+    fetchUserProfile();
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const toggleMenu = () => setMobileMenu(!mobileMenu);
+  const handleAuthClick = () => setShowAuthPopup(true);
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    setUser(null);
+    setShowDropdown(false);
   };
 
-  const handleSignupClick = () => {
-    setShowSignup(true);
+  const toggleDropdown = () => setShowDropdown(!showDropdown);
+
+  const handleClickOutside = (event) => {
+    if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      setShowDropdown(false);
+    }
   };
+
   return (
-    <nav className={`container ${sticky ? 'dark-nav' : ''}`}>
+    <nav className={`container ${sticky ? "dark-nav" : ""}`}>
       <div className="name">
-        <img src={mit} alt="" className='logo' />
-
+        <img src={mit} alt="logo" className="logo" />
         <div className="text">
-          <p className="college">MIT College</p>
-          <p className="location">Basmath</p>
+          <p className="college">MIT COLLEGE</p>
+          <p className="location">Computer Science</p>
         </div>
       </div>
-      <ul className={mobileMenu ? '' : 'hide-mobile-menu'}>
+
+      <FaBars className="menu-icon" size={30} onClick={toggleMenu} />
+
+      <ul className={`nav-links ${mobileMenu ? "mobile-active" : ""}`}>
         <li><Link to="/">Home</Link></li>
-        {/* <li> <Link to="/about"> About us</Link></li> */}
         <li>
-        <div className="nav_con">
-        <Link>About us < RiArrowDropDownLine size={35}  /></Link>
-        </div>
-        <div className="About_box">
-          <Link to="/about">About</Link>
-          <Link to="/facility">Facility</Link>
-          <Link to="/freecoures">Free Courses</Link>
-          <Link to="/result">Result</Link>
-          
-          
-        </div>
+          <div className="nav_con"><Link>About us</Link></div>
+          <div className="About_box">
+            <Link to="/about">About</Link>
+            <Link to="/facility">Facility</Link>
+            <Link to="/freecoures">Free Courses</Link>
+            <Link to="/result">Result</Link>
+          </div>
+         
         </li>
-        <li><Link to="/registration">Ragistration</Link></li>
+        {user && <li><Link to="/registration">Registration</Link></li>}
         <li>
-        <div className="nav_con">
-        <Link>Event < RiArrowDropDownLine size={35}  /></Link>
-        </div>
+          <div className="nav_con"><Link>Events</Link></div>
           <div className="Event_box">
             <Link to="/gathering">Gathering</Link>
-            <Link to="/freshar">Freshar's</Link>
+            <Link to="/freshar">Freshers</Link>
             <Link to="/farewell">Farewell</Link>
             <Link to="/other">Others</Link>
-            
           </div>
         </li>
         <li>
-        <div className="nav_con">
-        <Link>Staff< RiArrowDropDownLine size={35}  /></Link>
-        </div>
+          <div className="nav_con"><Link>Faculty</Link></div>
           <div className="Staff_box">
             <Link to="/teachingStaff">Teaching Staff</Link>
-            <Link to="/nonTeachingStaff">NonTeaching Staff </Link>
-           </div>
-
+            <Link to="/nonTeachingStaff">Non-Teaching Staff</Link>
+          </div>
         </li>
         <li>
-           <div className="cont_act">
-        <Link to="/Contact"><FaPhoneVolume size={15} />  Contact us</Link>
-
-           </div>
+          <div className="cont_act">
+            <Link to="/contact"><FaPhoneVolume size={15} /> Contact us</Link>
+          </div>
         </li>
-         
-          {/* <Link to="/Contact"> <button className='btn'>Contact us</button></Link> */}
        
-         
-
       </ul>
 
       <div className="profile">
-           
-           {/* <div className="image">
-            <img src="https://static.vecteezy.com/system/resources/thumbnails/026/829/465/small_2x/beautiful-girl-with-autumn-leaves-photo.jpg" alt="" />
-            </div> */}
-
-
-            <div className="log_sign">
-            <button onClick={handleLoginClick}>Login</button>
-          <button onClick={handleSignupClick}>SignUp</button>
-        
-
+        {user ? (
+          <div className="user-section" ref={dropdownRef}>
+            <div className="user-name-btn" onClick={toggleDropdown}>
+              <FaUser className="user-icon" />
+              <span className="user-name">{user.name} {user.surname}</span>
             </div>
+            {showDropdown && (
+              <div className="dropdown-menu dropdown-animate">
+                <Link to="/profile" className="dropdown-item"><FaRegUser size={23} /> Profile</Link>
+                <Link to="/registration" className="dropdown-item"><MdOutlineNoteAlt size={23} /> Registration</Link>
+               
+            
+              <Link to="/regiteruser" className="dropdown-item">< RiRegisteredLine size={23}/>RegisteredUsers</Link>
          
-          {/* <div className="details">
-            <div className="name">hii Punam</div>
-             <div className="text">My Account</div>
+        
+                <div className="line"></div>
+                <Link className="dropdown-item" onClick={handleLogout}><RiLogoutBoxLine size={23} /> Logout</Link>
+
+              </div>
+            )}
           </div>
-          
-           
-         <div className="account_box">
-          <div className="list"><FaRegUser/> Profile</div>
-          
-          <div className="list"><FaRegAddressBook />Saved Address</div>
-          <div className="hr"></div>
-          <div className="list orange"><RiLogoutBoxRLine/>Logout</div>
-         </div> */}
+        ) : (
+          <div className="auth-btn-header" onClick={handleAuthClick}>Login / Signup</div>
+        )}
+      </div>
 
-          </div>
-          <MdOutlineMenu className="menu-icon" size={40} color="white" onClick={toggleMenu} />
+      {showAuthPopup && <Auth_Model onClose={() => setShowAuthPopup(false)} setUser={setUser} />}
+    </nav>
+  );
+};
 
-{/* Display the modal when showLogin or showSignup state is true */}
-{showLogin && <Login onClose={() => setShowLogin(false)} />}
-{showSignup && <Signup onClose={() => setShowSignup(false)} />}
-</nav>
-  )
-}
-
-
-
-export default Header
+export default Header;

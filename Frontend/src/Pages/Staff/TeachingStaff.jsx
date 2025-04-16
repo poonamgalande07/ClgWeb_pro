@@ -14,7 +14,7 @@ const  TeachingStaff = () => {
             <div className="Aboutus">TeachingStaff</div>
            </div>
     </div>
-    <h1>OUR  TEACHING  STAFF</h1>
+    <h1>Our Teaching Staff</h1>
     <div className="main_box">
         {staff.map((ittem) => (
           <div className="box" key={ittem.id}>

@@ -208,12 +208,7 @@ const FreeCourses = () => {
                   Aspernatur fugiat dolor commodi eligendi sint.
                 </div>
                 <div className="icons">
-                  {/* <div className="user">
-                    <HiOutlineUsers size={17} /> {item.user}
-                  </div> */}
-                  {/* <div className="like">
-                    <FcLike /> {item.like}
-                  </div> */}
+                 
                 </div>
               </div>
             </div>

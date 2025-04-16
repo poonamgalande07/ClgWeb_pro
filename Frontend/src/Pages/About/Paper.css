@@ -20,7 +20,7 @@
 .paper{
     width: 500px;
     height: 500px;
-    background-color: rgb(205, 181, 226);
+    background-color: rgb(240, 235, 243);
   
 }
 .paper h3{
@@ -34,8 +34,7 @@
 }
 
 .b_t{
-/* display: flex;
-align-items: center; */
+
 justify-content: center;
 margin-top: 80px;
 margin-left: 90px;
@@ -58,7 +57,9 @@ button{
 .Syllabuss{
     width: 500px;
     height: 500px;
-    background-color: rgb(205, 181, 226);
+    /* background-color: rgb(13, 9, 16); */
+    background-color: rgb(240, 235, 243);
+
 }
 .Syllabuss h3{
     margin-top: 40px;

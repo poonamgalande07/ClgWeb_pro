@@ -66,10 +66,11 @@
 const Review = require('../Models/Review'); // Import the Review model
 
 // Service to create a new review
-const createReview = async (userId, reviewText) => {
+const createReview = async (name , userId, reviewText) => {
   try {
     // Create the new review document
     const newReview = new Review({
+      name,
       user: userId,
       reviewText
      

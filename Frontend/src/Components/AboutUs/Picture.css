@@ -1,5 +1,9 @@
-/* 
-
+/* Basic styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
 
 .heading {
   display: flex;
@@ -19,156 +23,60 @@
   animation: fadeIn 2s ease-in-out;
 }
 
-@keyframes fadeIn {
-  from {
-      opacity: 0;
-      transform: translateY(-20px);
-  }
-  to {
-      opacity: 1;
-      transform: translateY(0);
-  }
-}
-
-
-.parent {
-  display: grid; 
-  grid-template-columns: repeat(4, 1fr); 
-  gap: 20px; 
-  padding: 20px;
-  position: relative;
-}
-
-
-.wrap img {
-  width: 100%; 
-  height: 250px; 
-  
-  object-fit: cover; 
-  border-radius: 10px; 
-  transition: transform 0.3s ease-in-out; }
-.con_text{
-  width: 100%;
-  height: 250px;
-  top: 0;
-  left: 0;
-  position: absolute;
-  background-color: rgba(0,0,0,6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  opacity: 0;
-  transition: 0.6s;
-}
-.con_text:hover{
-  opacity: 1;
-}
-.con_text h1{
-  font-size: 40px;
-   color: #ffe100;
-   margin-bottom: 15px;
-}
-.con_text p{
-  font-size: 19px;
-  color: #fff;
-}
-.con_text > *{
-  transform: translateY(25px);
-  transition:transform 0.6s;
-}
-.con_text:hover{
-  transform: translate(0px);
-
-}
-.parent img:hover {
-  transform: scale(1.1); 
-} */
-
-
-/* ------------------ */
-/* Heading styling */
-/* Heading styling */
-.heading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 17vh;
-  font-family: 'Poppins', sans-serif;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
-  margin-bottom: 20px;
-}
-
-.heading h1 {
-  font-size: 2.5rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  animation: fadeIn 2s ease-in-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Parent container for grid */
+/* Grid container for images */
 .parent {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* Adjust grid items */
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Adjusts based on screen size */
+  gap: 20px; /* Space between grid items */
   padding: 20px;
-  position: relative;
 }
 
-/* Individual child styling */
-.child {
+/* Styling each child container */
+.child,
+.childd {
   position: relative;
-  overflow: hidden; /* Prevents zoomed image from overflowing its container */
-}
-
-.child img {
-  width: 100%;
-  height: 250px; /* Fixed image height */
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 10px;
-  transition: transform 0.3s ease-in-out; /* Smooth transition for zoom effect */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
 }
 
-/* Zoom effect on image hover */
-.child:hover img {
-  transform: scale(1.1); /* Slight zoom effect */
+.child img,
+.childd img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the image covers the area without distorting */
+  display: block; /* Removes extra space below images */
 }
 
-/* Overlaying text container */
+/* Hover effect */
+.child:hover,
+.childd:hover {
+  transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+/* Overlay text styling */
 .con_text {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.6); /* Slight dark overlay */
+  background-color: rgba(0, 0, 0, 0.5); 
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   opacity: 0;
-  transition: opacity 0.6s ease-in-out; /* Fade-in transition */
+  transition: opacity 0.6s ease-in-out; 
   border-radius: 10px;
 }
 
-/* Fade-in effect on hover */
-.child:hover .con_text {
+.child:hover .con_text,
+.childd:hover .con_text {
   opacity: 1;
 }
 
-/* Text styling within overlay */
 .con_text h1 {
   font-size: 40px;
   color: #ffe100;
@@ -185,8 +93,26 @@
   transition: transform 0.6s;
 }
 
-/* Optional: you can add a scale or transition for the text if you'd like to animate the text as well */
 .con_text:hover h1,
 .con_text:hover p {
-  transform: translateY(0); /* Optionally animate text when hovering over the text container */
+  transform: translateY(0); 
+}
+
+/* Ensure responsiveness */
+@media (max-width: 768px) {
+  .heading h1 {
+    font-size: 2rem;
+  }
+
+  .parent {
+    gap: 15px; /* Adjust space between images for smaller screens */
+  }
+
+  .con_text h1 {
+    font-size: 1.2rem;
+  }
+
+  .con_text p {
+    font-size: 0.9rem;
+  }
 }

@@ -1,292 +1,418 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
-import './Registration.css';
+// import React, { useEffect, useState } from "react";
+// import axios from "axios";
+// import { toast } from "react-toastify";
+// import './Registration.css'
+// const Registration = () => {
+//   const [userId,setUserId] = useState(null)
+//   console.log(userId)
+//   const [formData, setFormData] = useState({
+//     firstName: "",
+//     middleName: "",
+//     lastName: "",
+//     dob: "",
+//     gender: "",
+//     email: "",
+//     phone: "",
+//     address: "",
+//     aadhar: "",
+//     board: "",
+//     schoolName: "",
+//     passingYear: "",
+//     percentage: "",
+//     city: "",
+//   });
 
- const Registration = () =>{
-  // Initial form data state
+//   const [loading, setLoading] = useState(false);
+
+//   // Retrieve userId from localStorage
+//   useEffect(() => {
+//     const storedUser = JSON.parse(localStorage.getItem("user"));
+//     if (storedUser && storedUser._id) {
+//       setUserId(storedUser._id);
+//     }
+//   }, []);
+//   // Handle Input Change
+//   const handleChange = (e) => {
+//     const { name, value } = e.target;
+//     setFormData((prev) => ({
+//       ...prev,
+//       [name]: value.trim(),
+//     }));
+//   };
+
+//   // Handle Form Submission
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+//     if (!userId) {
+//       toast.error("User ID not found. Please log in again.");
+//       return;
+//     }
+
+//     setLoading(true);
+
+//     try {
+//       const apiUrl = `http://localhost:7667/api/course/registration/create/${userId}`;
+
+//       const response = await axios.post(apiUrl, formData);
+//       console.log(response)
+//       toast.success("Registration successful!");
+
+//       // Reset form after successful registration
+//       setFormData({
+//         firstName: "",
+//         middleName: "",
+//         lastName: "",
+//         dob: "",
+//         gender: "",
+//         email: "",
+//         phone: "",
+//         address: "",
+//         aadhar: "",
+//         board: "",
+//         schoolName: "",
+//         passingYear: "",
+//         percentage: "",
+//         city: "",
+//       });
+//     } catch (error) {
+//       toast.error(error.response?.data?.message || "Registration failed");
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+
+//   return (
+//     <>
+//     <div className="wallpaper-container">
+//    <div className="text">
+//            <h1></h1>
+//            <div className="button">
+//             <div className="Home">Home</div>
+//             <div className="line"></div>
+//             <div className="Aboutus">Registration</div>
+//            </div>
+           
+//         </div>
+//         </div>
+//     <div className="form_section">
+  
+//     <form onSubmit={handleSubmit} className="register-form">
+//       <div className="form_group">
+//       <h2>Register</h2>
+//       </div>
+//       <div className="form_group">
+//         <div className="input_box">
+//           <label>First Name</label>
+//           <input type="text" name="firstName" placeholder="First Name" value={formData.firstName} onChange={handleChange} required />
+//         </div>
+//         <div className="input_box">
+//           <label>Middle Name</label>
+//           <input type="text" name="middleName" placeholder="Middle Name (Optional)" value={formData.middleName} onChange={handleChange} />
+//         </div>
+//       </div>
+      
+//       <div className="form_group">
+//         <div className="input_box">
+//           <label>Last Name</label>
+//           <input type="text" name="lastName" placeholder="Last Name" value={formData.lastName} onChange={handleChange} required />
+//         </div>
+//         <div className="input_box">
+//           <label>Date of Birth</label>
+//           <input type="date" name="dob" value={formData.dob} onChange={handleChange} required />
+//         </div>
+//       </div>
+      
+//       <div className="form_group">
+//         <div className="input_box">
+//           <label>Gender</label>
+//           <select name="gender" value={formData.gender} onChange={handleChange} required>
+//             <option value="">Select Gender</option>
+//             <option value="Male">Male</option>
+//             <option value="Female">Female</option>
+//             <option value="Other">Other</option>
+//           </select>
+//         </div>
+//         <div className="input_box">
+//           <label>Email</label>
+//           <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
+//         </div>
+//       </div>
+      
+//       <div className="form_group">
+//         <div className="input_box">
+//           <label>Mobile Number</label>
+//           <input type="text" name="phone" placeholder="Mobile Number" value={formData.phone} onChange={handleChange} required />
+//         </div>
+//         <div className="input_box">
+//           <label>Address</label>
+//           <input type="text" name="address" placeholder="Address" value={formData.address} onChange={handleChange} required />
+//         </div>
+//       </div>
+      
+//       <div className="form_group">
+//         <div className="input_box">
+//           <label>Aadhar Number</label>
+//           <input type="text" name="aadhar" placeholder="Aadhar Number" value={formData.aadhar} onChange={handleChange} required />
+//         </div>
+//         <div className="input_box">
+//           <label>Board</label>
+//           <select name="board" value={formData.board} onChange={handleChange} required>
+//             <option value="">Select Board</option>
+//             <option value="CBSE">CBSE</option>
+//             <option value="ICSE">ICSE</option>
+//             <option value="State Board">State Board</option>
+//             <option value="Other">Other</option>
+//           </select>
+//         </div>
+//       </div>
+      
+//       <div className="form_group">
+//         <div className="input_box">
+//           <label>School Name</label>
+//           <input type="text" name="schoolName" placeholder="School Name" value={formData.schoolName} onChange={handleChange} required />
+//         </div>
+//         <div className="input_box">
+//           <label>Passing Year</label>
+//           <input type="text" name="passingYear" placeholder="Passing Year" value={formData.passingYear} onChange={handleChange} required />
+//         </div>
+//       </div>
+      
+//       <div className="form_group">
+//         <div className="input_box">
+//           <label>Percentage</label>
+//           <input type="number" name="percentage" placeholder="Percentage" value={formData.percentage} onChange={handleChange} required />
+//         </div>
+//         <div className="input_box">
+//           <label>City</label>
+//           <select name="city" value={formData.city} onChange={handleChange} required>
+//             <option value="">Select City</option>
+//             <option value="Mumbai">Mumbai</option>
+//             <option value="Delhi">Delhi</option>
+//             <option value="Bangalore">Bangalore</option>
+//             <option value="Chennai">Chennai</option>
+//             <option value="Other">Other</option>
+//           </select>
+//         </div>
+//       </div>
+      
+//       <button type="submit" className="reg_btn" disabled={loading}>
+//         {loading ? "Registering..." : "Register"}
+//       </button>
+//     </form>
+//   </div>
+//   </>
+//   );
+// };
+
+// export default Registration;
+
+
+
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { toast } from "react-toastify";
+import './Registration.css'
+const Register = () => {
+  const [userId,setUserId] = useState(null)
+  console.log(userId)
   const [formData, setFormData] = useState({
     firstName: "",
     middleName: "",
     lastName: "",
     dob: "",
-    gender: "Male",
+    gender: "",
     email: "",
     phone: "",
     address: "",
     aadhar: "",
-    board: "CBSE",
+    board: "",
     schoolName: "",
     passingYear: "",
     percentage: "",
     city: "",
-    userId: "", // Add userId to the formData
   });
 
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState(null); // For showing success or error message
 
+  // Retrieve userId from localStorage
   useEffect(() => {
-    // Fetch user profile data to get the userId
-    const fetchUserProfile = async () => {
-      try {
-        const response = await axios.get('http://localhost:7667/api/users/profile', { withCredentials: true });
-        
-        if (response.status === 200 && response.data) {
-          // Assuming the response contains user details with _id or userId
-          setFormData((prevData) => ({
-            ...prevData,
-            userId: response.data._id, // Add userId to form data
-          }));
-        }
-      } catch (error) {
-        console.error('Error fetching user profile:', error);
-        setMessage({ type: "error", text: "Failed to fetch user profile." });
-      }
-    };
-
-    fetchUserProfile();
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    if (storedUser && storedUser._id) {
+      setUserId(storedUser._id);
+    }
   }, []);
-
-  // Handle form data change
+  // Handle Input Change
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value.trim(),
+    }));
   };
 
-  // Handle form submission
+  // Handle Form Submission
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // Check if all required fields are filled
-    if (
-      !formData.firstName ||
-      !formData.lastName ||
-      !formData.dob ||
-      !formData.phone ||
-      !formData.email ||
-      !formData.address ||
-      !formData.aadhar ||
-      !formData.schoolName ||
-      !formData.passingYear ||
-      !formData.percentage ||
-      !formData.city ||
-      !formData.userId // Ensure userId is present
-    ) {
-      setMessage({ type: "error", text: "Please fill out all required fields!" });
+    if (!userId) {
+      toast.error("User ID not found. Please log in again.");
       return;
     }
 
     setLoading(true);
-    try {
-      // POST request to the backend API with userId included
-      const response = await axios.post(
-        'http://localhost:7667/api/course/registration/create/',
-        formData
-      );
-      setLoading(false);
 
-      if (response.status === 200) {
-        setMessage({ type: "success", text: "Registration Successful!" });
-        setFormData({}); // Reset form data after successful submission
-      }
+    try {
+      const apiUrl = `http://localhost:7667/api/course/registration/create/${userId}`;
+
+      const response = await axios.post(apiUrl, formData);
+      console.log(response)
+      toast.success("Registration successful!");
+
+      // Reset form after successful registration
+      setFormData({
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        dob: "",
+        gender: "",
+        email: "",
+        phone: "",
+        address: "",
+        aadhar: "",
+        board: "",
+        schoolName: "",
+        passingYear: "",
+        percentage: "",
+        city: "",
+      });
     } catch (error) {
+      toast.error(error.response?.data?.message || "Registration failed");
+    } finally {
       setLoading(false);
-      setMessage({ type: "error", text: "Error occurred. Please try again." });
     }
   };
 
   return (
     <>
-      <div className="register_container">
-        <div className="button">
-          <div className="Home">Home</div>
-          <div className="line"></div>
-          <div className="Aboutus">Registration</div>
+    <div className="wallpaper-container">
+        <div className="text">
+               <h1></h1>
+               <div className="button">
+              <div className="Home">Home</div>
+                <div className="line"></div>
+                <div className="Aboutus">Registration</div>
+                </div>
+               
+        </div>
+            </div>
+    <div className="form_section">
+  
+    <form onSubmit={handleSubmit} className="register-form">
+      <div className="form_group">
+      <h2>Registration Form</h2>
+      </div>
+      <div className="form_group">
+        <div className="input_box">
+          <label>First Name</label>
+          <input type="text" name="firstName" placeholder="First Name" value={formData.firstName} onChange={handleChange} required />
+        </div>
+        <div className="input_box">
+          <label>Middle Name</label>
+          <input type="text" name="middleName" placeholder="Middle Name (Optional)" value={formData.middleName} onChange={handleChange} />
         </div>
       </div>
-
-      <div className="form_section">
-        <form onSubmit={handleSubmit}>
-          <h2>Registration Form 2024-2025</h2>
-
-          {message && (
-            <div className={`message ${message.type}`}>
-              {message.text}
-            </div>
-          )}
-
-          {/* First Name, Middle Name, Last Name */}
-          <div className="form_group">
-            <div className="input_box">
-              <div className="name">First Name</div>
-              <input
-                type="text"
-                name="firstName"
-                placeholder="Enter Your First Name"
-                value={formData.firstName}
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input_box">
-              <div className="name">Middle Name</div>
-              <input
-                type="text"
-                name="middleName"
-                placeholder="Enter Your Middle Name"
-                value={formData.middleName}
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input_box">
-              <div className="name">Last Name</div>
-              <input
-                type="text"
-                name="lastName"
-                placeholder="Enter Your Last Name"
-                value={formData.lastName}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-
-          {/* DOB, Gender */}
-          <div className="form_group">
-            <div className="input_box">
-              <div className="name">DOB</div>
-              <input
-                type="date"
-                name="dob"
-                value={formData.dob}
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input_box">
-              <div className="name">Gender</div>
-              <select name="gender" value={formData.gender} onChange={handleChange}>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Email, Phone */}
-          <div className="form_group">
-            <div className="input_box">
-              <div className="name">Email</div>
-              <input
-                type="email"
-                name="email"
-                placeholder="Enter Your Email"
-                value={formData.email}
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input_box">
-              <div className="name">Phone</div>
-              <input
-                type="text"
-                name="phone"
-                placeholder="Enter Your Phone Number"
-                value={formData.phone}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-
-          {/* Address, Aadhar */}
-          <div className="form_group">
-            <div className="input_box">
-              <div className="name">Address</div>
-              <input
-                type="text"
-                name="address"
-                placeholder="Enter Your Address"
-                value={formData.address}
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input_box">
-              <div className="name">Aadhar</div>
-              <input
-                type="text"
-                name="aadhar"
-                placeholder="Enter Your Aadhar Number"
-                value={formData.aadhar}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-
-          {/* Board, School Name */}
-          <div className="form_group">
-            <div className="input_box">
-              <div className="name">Board</div>
-              <select name="board" value={formData.board} onChange={handleChange}>
-                <option value="CBSE">CBSE</option>
-                <option value="ICSE">ICSE</option>
-                <option value="State">State</option>
-              </select>
-            </div>
-            <div className="input_box">
-              <div className="name">School Name</div>
-              <input
-                type="text"
-                name="schoolName"
-                placeholder="Enter Your School Name"
-                value={formData.schoolName}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-
-          {/* Passing Year, Percentage */}
-          <div className="form_group">
-            <div className="input_box">
-              <div className="name">Passing Year</div>
-              <input
-                type="text"
-                name="passingYear"
-                placeholder="Enter Your Passing Year"
-                value={formData.passingYear}
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input_box">
-              <div className="name">Percentage</div>
-              <input
-                type="text"
-                name="percentage"
-                placeholder="Enter Your Percentage"
-                value={formData.percentage}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-
-          {/* City */}
-          <div className="form_group">
-            <div className="input_box">
-              <div className="name">City</div>
-              <input
-                type="text"
-                name="city"
-                placeholder="Enter Your City"
-                value={formData.city}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-
-          {/* Submit Button */}
-          <div className="button">
-            <button type="submit" disabled={loading}>
-              {loading ? "Submitting..." : "Submit"}
-            </button>
-          </div>
-        </form>
+      
+      <div className="form_group">
+        <div className="input_box">
+          <label>Last Name</label>
+          <input type="text" name="lastName" placeholder="Last Name" value={formData.lastName} onChange={handleChange} required />
+        </div>
+        <div className="input_box">
+          <label>Date of Birth</label>
+          <input type="date" name="dob" value={formData.dob} onChange={handleChange} required />
+        </div>
       </div>
-    </>
+      
+      <div className="form_group">
+        <div className="input_box">
+          <label>Gender</label>
+          <select name="gender" value={formData.gender} onChange={handleChange} required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div className="input_box">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
+        </div>
+      </div>
+      
+      <div className="form_group">
+        <div className="input_box">
+          <label>Mobile Number</label>
+          <input type="text" name="phone" placeholder="Mobile Number" value={formData.phone} onChange={handleChange} required />
+        </div>
+        <div className="input_box">
+          <label>Address</label>
+          <input type="text" name="address" placeholder="Address" value={formData.address} onChange={handleChange} required />
+        </div>
+      </div>
+      
+      <div className="form_group">
+        <div className="input_box">
+          <label>Aadhar Number</label>
+          <input type="text" name="aadhar" placeholder="Aadhar Number" value={formData.aadhar} onChange={handleChange} required />
+        </div>
+        <div className="input_box">
+          <label>Board</label>
+          <select name="board" value={formData.board} onChange={handleChange} required>
+            <option value="">Select Board</option>
+            <option value="CBSE">CBSE</option>
+            <option value="ICSE">ICSE</option>
+            <option value="State Board">State Board</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      
+      <div className="form_group">
+        <div className="input_box">
+          <label>School Name</label>
+          <input type="text" name="schoolName" placeholder="School Name" value={formData.schoolName} onChange={handleChange} required />
+        </div>
+        <div className="input_box">
+          <label>Passing Year</label>
+          <input type="text" name="passingYear" placeholder="Passing Year" value={formData.passingYear} onChange={handleChange} required />
+        </div>
+      </div>
+      
+      <div className="form_group">
+        <div className="input_box">
+          <label>Percentage</label>
+          <input type="number" name="percentage" placeholder="Percentage" value={formData.percentage} onChange={handleChange} required />
+        </div>
+        <div className="input_box">
+          <label>City</label>
+          <select name="city" value={formData.city} onChange={handleChange} required>
+            <option value="">Select City</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      
+      <button type="submit" className="reg_btn" disabled={loading}>
+        {loading ? "Registering..." : "Register"}
+      </button>
+    </form>
+  </div>
+  </>
   );
-}
+};
 
-export default Registration;
+export default Register;
+

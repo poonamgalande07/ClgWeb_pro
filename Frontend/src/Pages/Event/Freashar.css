@@ -11,5 +11,26 @@
    
    
   }
+  .parent {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  
+    gap: 30px;  
+    justify-items: center; 
+    max-width: 1500px; 
+    margin: 0 auto; 
+  }
+  
+  .child img {
+    width: 100%;  
+    height: auto;
+    max-width: 100%;  
+    border-radius: 10px;
+    object-fit: cover;
+  }
 
-
+  .child1 img{
+    height: 350px;
+  }
+  .child5 img{
+    height: 300px;
+  }

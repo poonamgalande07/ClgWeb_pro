@@ -5,51 +5,69 @@ const Result = () => {
   const students = [
     {
       image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
-      name: 'kedar yelewar',
-      cgpa: 8.7,
-      year:2017
+      name: 'Namle Sneha Sudhir',
+      cgpa: 9.2,
+      year:2010
     },
     {
       image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
-      name: 'kedar yelewar',
-      cgpa: 9.1,
-      year:2018
+      name: 'Manekar Prasad',
+      cgpa: 9,
+      year:2011
     },
     {
         image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
-        name: 'kedar yelewar',
+        name: 'kadam Rajshri',
+        cgpa: 8.99,
+        year:2012
+      },
+      {
+        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
+        name: 'Khandare Vishaldip',
+        cgpa: 8.33,
+        year:2013
+      },
+      {
+        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
+        name: 'Bhusawale Sambhaji',
+        cgpa: 9,
+        year:2014
+      },
+      {
+        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
+        name: 'Dalvi Shital',
+        cgpa: 9.6,
+        year:2015
+      }, 
+      {
+        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
+        name: 'Garude Vanita ',
+        cgpa: 8.99,
+        year:2016
+      },
+      {
+        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
+        name: 'Khokale Sujata',
+        cgpa: 9.7,
+        year:2017
+      },
+      {
+        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
+        name: 'Khokale Sujata',
+        cgpa: 8.88,
+        year:2018
+      },
+      {
+        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
+        name: 'Kulkarni Shital',
         cgpa: 9,
         year:2019
       },
       {
         image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
-        name: 'kedar yelewar',
-        cgpa: 9.1,
+        name: 'Bhosale Govind',
+        cgpa: 9.13,
         year:2020
-      },
-      {
-        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
-        name: 'kedar yelewar',
-        cgpa: 9.1,
-        year:2021
-      },
-      {
-        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
-        name: 'kedar yelewar',
-        cgpa: 9.1,
-        year:2022
-      }, 
-      {
-        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
-        name: 'kedar yelewar ',
-        cgpa: 9.1,
-        year:2023
-      },
-      {
-        image: 'https://www.shutterstock.com/image-photo/young-brunette-businesswoman-student-girl-260nw-488205880.jpg',
-        name: 'kedar yelewar',
-        cgpa: 9.1,
-        year:2024
       },
   ];
 

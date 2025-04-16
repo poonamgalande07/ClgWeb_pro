@@ -63,7 +63,7 @@ const form = useRef();
            </div>
            
     <div className="text">
-           <h1> Get on Touch</h1>
+           <h1> Get in Touch</h1>
           
         </div>
        </div>

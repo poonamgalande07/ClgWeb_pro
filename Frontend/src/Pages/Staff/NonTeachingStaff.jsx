@@ -1,29 +1,33 @@
 import React from 'react';
-import './staff.css';
-import prin_sir from '../../assets/prin_sir.jpg'
+import './nonTeachingstaff.css';
+import sir2 from '../../assets/sir2.jpg'
+import jadhavsir from '../../assets/jamgesir.jpg'
+import sir from '../../assets/sir.jpg'
+import bhosalemam from '../../assets/bhosalemam.jpg'
+import routsir from '../../assets/rautsir.jpg'
 
 const stafff = [
   {
     id: 1,
-    img:"https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500",  // Corrected path for local image
+    img:jadhavsir,  // Corrected path for local image
     Name: "Mr. Jamge Jagan",
     work: "O.S",
   },
   {
     id: 2,
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS5ue10uyLcHk1T_ZrpYebs1URKzzSX2g2mA&s",
+    img: bhosalemam,
     Name: "Ms.Bhosle Mam",
     work: "Librarian",
   },
   {
     id: 3,
-    img: "https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500",
+    img: sir,
     Name: "Mr.kshirsagar Deepik",
     work: "Clark",
   },
   {
     id: 4,
-    img: "https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500",
+    img: routsir,
     Name: "Rout Pradip",
     work: "Lab Assistant",
   },
@@ -35,7 +39,7 @@ const stafff = [
   },
   {
     id: 6,
-    img: "https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500",
+    img: sir2,
     Name: "Mr. Rout Vijay",
     work: "Lab Attendant",
   },
@@ -51,7 +55,7 @@ const NonTeachingStaff = () => {
           <div className="Aboutus">NonTeachingStaff</div>
         </div>
       </div>
-      <h1>OUR NON TEACHING STAFF</h1>
+      <h1>Our  NonTeachingStaff</h1>
       <div className="main_non">
         {stafff.map((item) => (
           <div className="boxes" key={item.id}>

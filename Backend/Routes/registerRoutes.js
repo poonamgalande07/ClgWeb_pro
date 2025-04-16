@@ -20,3 +20,5 @@ router.put('/:id', Register_Controller.Update_Registration);
 router.delete('/:id', Register_Controller.Delete_Registration);
 
 module.exports = router;
+
+

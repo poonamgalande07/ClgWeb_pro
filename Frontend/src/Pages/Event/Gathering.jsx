@@ -5,21 +5,30 @@ import png2 from '../../assets/png2.jpg';
 import shivba from '../../assets/shivba.jpg'
 import rada from '../../assets/rada.jpg'
 import pic5 from '../../assets/pic5.png'
-import dip from '../../assets/dip.jpg'
+import sargam from '../../assets/sargam.jpg'
+import sargam1 from '../../assets/sargam1.jpg'
 
 const Gathering = () => {
   return (
+    <>
     <div className="collecting">
       <div className="wallpaper-container">
-       
-        <div className="overlay-text">Welcome to Gathering</div>
+      <div className="text">
+             
+               <div className="button">
+              <div className="Home">Home</div>
+                <div className="line"></div>
+                <div className="Aboutus">Gatharing</div>
+                </div>
+       </div>
+        {/* <div className="overlay-text">Welcome to Gathering</div> */}
       </div>
       <div className="heading">
         <h1>Gatharing Photos</h1>
       </div>
       <div className="parent">
         <div className="child">
-        <img src={dip} alt="" />
+        <img src={sargam} alt="" />
           </div>
         <div className="child">
           <img src={ancor} alt="Anchor" />
@@ -28,13 +37,13 @@ const Gathering = () => {
           <img src={shivba} alt="Example" />
         </div>
         <div className="child">
-          <img src={rada} alt="Anchor" />
+          <img src={sargam1} alt="Anchor" />
         </div>
         <div className="child">
           <img src={png2} alt="Example" />
         </div>
         <div className="child">
-          <img src={pic5} alt="Anchor" />
+          <img src={rada} alt="Anchor" />
         </div>
         {/* <div className="child">
           <img src={ancor} alt="Anchor" />
@@ -55,7 +64,9 @@ const Gathering = () => {
           <img src={png2} alt="Example" /> */}
       
       </div>
+    
     </div>
+    </>
   );
 };
 

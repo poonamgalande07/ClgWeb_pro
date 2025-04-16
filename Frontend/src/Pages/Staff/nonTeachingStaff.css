@@ -1,0 +1,81 @@
+/* nonTeachingstaff.css */
+
+/* Main container for staff page */
+.main_staff {
+    padding: 20px;
+    background-color: #f4f4f4;
+  }
+  
+  
+  
+  
+  /* Main container for all staff members */
+  .main_non {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+  }
+  
+  /* Each staff box */
+  .boxes {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease;
+  }
+  
+  /* Hover effect on staff box */
+  .boxes:hover {
+    transform: translateY(-10px);
+  }
+  
+  .box_imgg img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 3px solid #f1f1f1;
+  }
+  
+  .information_box {
+    font-family: Arial, sans-serif;
+  }
+  
+  /* Style for the information section */
+  .informa_tion {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  
+  .n_am {
+    font-weight: bold;
+    color: #555;
+  }
+  
+  .staff_nam, .stf_workk {
+    color: #333;
+    font-style: italic;
+  }
+  
+  .informa_tion .staff_nam, .informa_tion .stf_workk {
+    color: #000;
+  }
+  
+  /* Adjustments for small screen sizes */
+  @media (max-width: 768px) {
+    .main_non {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .boxes {
+      width: 80%;
+    }
+  }
+  

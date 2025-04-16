@@ -1,5 +1,7 @@
-import React from 'react'
-import { useParams } from "react-router-dom";
+// import React from 'react'
+import React, { useRef, useState } from "react";
+
+import { useParams} from "react-router-dom";
 import './teacher_detail.css'
 import { staff } from "./Staff";
 import { FaRegUser } from "react-icons/fa";
@@ -8,10 +10,72 @@ import { FaBookOpen } from "react-icons/fa";
 import { FaBriefcase } from "react-icons/fa";
 import { FaPhoneAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
+import  emailjs from 'emailjs-com'
 
 
 
 const Teacher_detail = () => {
+
+  const form = useRef();
+
+  const [formData, setFormData] = useState({
+    chatbox :" "
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs
+      .sendForm(
+        "service_qytgnbw",
+        "template_j0lbs5a",
+        form.current,
+       
+        "9-vLpC7a9ivcoY0xp"
+      )
+      .then(
+        (result) => {
+          console.log(result.text);
+          alert("Message sent successfully!");
+        },
+        (error) => {
+          console.error(error.text);
+          alert("Failed to send message. Please try again.");
+        }
+      );
+
+    e.target.reset(); // Reset form fields
+    setFormData({ chatbox: "" }); // Reset state
+  };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     let { id } = useParams();
 
     const teacher = staff.find(staff => staff.id === parseInt(id));
@@ -61,11 +125,18 @@ const Teacher_detail = () => {
               <div className="contact"> <FaPhoneAlt size={15} color="blue" /> {teacher.Mobile_no}</div>
               <div className="email"><MdEmail size={20} color="blue" /> {teacher.Email}</div>
             </div>
+{/*   */}
+    </div>
+
           </div>
-        </div>
+        
     
     </>
       );
     };
 
 export default Teacher_detail;
+
+
+
+

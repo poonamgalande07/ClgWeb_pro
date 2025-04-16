@@ -4,8 +4,10 @@ const cors = require('cors');
 
 // Express & Cors 
 app.use(express.json());
-app.use(cors());
-
+app.use(cors({
+    origin: "http://localhost:5173",  // Your frontend URL
+    credentials: true                 // Allow credentials like cookies or auth headers
+}));
 //auth_routes
 const authRoutes = require('./Routes/authRoutes');
 app.use('/api/auth',authRoutes)

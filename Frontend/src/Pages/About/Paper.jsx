@@ -10,15 +10,18 @@ const Paper = () => {
            <div className="button">
             <div className="Home">Home</div>
             <div className="line"></div>
-            <div className="Aboutus">Paper pdf</div>
+            <div className="Aboutus">Study Section</div>
            </div>
            
         </div>
         
        
 </div>
+    
     <div className="syll_paper">
+    
     <div className="paper">
+    
     <h3> First Second and Thired year paper pdf </h3>
     <div className='pdf'>
        <a href="https://drive.google.com/file/d/13y-WZG5J1u2QI8Q2eTJA7ARcGwzCOl7d/view?usp=drivesdk"

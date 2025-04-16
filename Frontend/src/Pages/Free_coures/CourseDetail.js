@@ -1,4 +1,4 @@
-export const CourseDetail = [
+export const CourseDetail= [
     {
       id: 1,
       title: 'Java Programming for Beginners',

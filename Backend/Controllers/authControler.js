@@ -6,19 +6,20 @@ const bcrypt = require('bcrypt')
 
 const register = async (req, res) => {
     try {
-
         const user = await userService.createUser(req.body);
-        
+
         const jwt = jwtProvider.generateToken(user._id);
 
-
-        return res.status(200).send({ jwt, message: 'Register User' });
+        return res.status(200).send({
+            jwt,
+            user, // ✅ Include user in response 
+            message: 'User registered successfully'
+        });
 
     } catch (error) {
         return res.status(500).send({ error: error.message });
-
     }
-}
+};
 
 
 
@@ -55,4 +56,4 @@ const login = async (req, res) => {
 
 
 
-module.exports= {register,login}
+module.exports = { register, login }
