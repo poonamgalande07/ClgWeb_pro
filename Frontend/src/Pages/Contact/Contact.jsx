@@ -56,11 +56,11 @@ const form = useRef();
   return (
     <>
     <div className="map_container">
-    <div className="button">
+    {/* <div className="button">
             <div className="Home">Home</div>
             <div className="line"></div>
             <div className="Aboutus">Contact</div>
-           </div>
+           </div> */}
            
     <div className="text">
            <h1> Get in Touch</h1>

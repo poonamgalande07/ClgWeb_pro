@@ -5,7 +5,7 @@ const cors = require('cors');
 // Express & Cors 
 app.use(express.json());
 app.use(cors({
-    origin: "http://localhost:5173",  // Your frontend URL
+    origin: "http://localhost:5173",  //  frontend URL
     credentials: true                 // Allow credentials like cookies or auth headers
 }));
 //auth_routes
@@ -17,9 +17,9 @@ app.use('/api/auth',authRoutes)
  app.use('/api/users',userRoute);
 
 
-//courses
+//registration form 
 const RegisterRouth=require('./Routes/registerRoutes')
-app.use('/api/course',RegisterRouth)
+app.use('/api/register',RegisterRouth)
 
 //courese_review
 const review_Routes = require('./Routes/Review_Routes')

@@ -1,4 +1,3 @@
-
 const userService = require('../Services/userService')
 
 const jwtProvider = require('../Config/jwtProvider')
@@ -12,7 +11,7 @@ const register = async (req, res) => {
 
         return res.status(200).send({
             jwt,
-            user, // ✅ Include user in response 
+            user, 
             message: 'User registered successfully'
         });
 
@@ -22,21 +21,18 @@ const register = async (req, res) => {
 };
 
 
-
-
-
-
+// login 
 const login = async (req, res) => {
-
-    const { password, email } = req.body;
+    const { email, password } = req.body;
 
     try {
-
         const user = await userService.findUserByEmail(email);
 
         if (!user) {
-            return res.status(404).send({ message: 'User Not Found With Email :', email })
+            return res.status(404).send({ message: `User not found with email: ${email}` });
         }
+
+        // Compare plain password with hashed password
         const isPasswordValid = await bcrypt.compare(password, user.password);
 
         if (!isPasswordValid) {
@@ -45,15 +41,49 @@ const login = async (req, res) => {
 
         const jwt = jwtProvider.generateToken(user._id);
 
+        const { password: pwd, ...userWithoutPassword } = user._doc;
 
-        return res.status(200).send({ jwt, message: 'Login Success' });
+        return res.status(200).send({ jwt, user: userWithoutPassword, message: 'Login successful' });
 
     } catch (error) {
         return res.status(500).send({ error: error.message });
-
     }
-}
-
-
+};
 
 module.exports = { register, login }
+
+
+
+
+
+
+
+
+// const login = async (req, res) => {
+
+//     const { password, email } = req.body;
+
+//     try {
+
+//         const user = await userService.findUserByEmail(email);
+
+//         if (!user) {
+//             return res.status(404).send({ message: 'User Not Found With Email :', email })
+//         }
+//         const isPasswordValid = await bcrypt.compare(password, user.password);
+
+//         if (!isPasswordValid) {
+//             return res.status(401).send({ message: 'Invalid Password' });
+//         }
+
+//         const jwt = jwtProvider.generateToken(user._id);
+
+
+//         return res.status(200).send({ jwt, message: 'Login Success' });
+
+//     } catch (error) {
+//         return res.status(500).send({ error: error.message });
+
+//     }
+// }
+

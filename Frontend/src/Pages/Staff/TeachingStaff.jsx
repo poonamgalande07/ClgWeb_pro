@@ -8,11 +8,11 @@ const  TeachingStaff = () => {
   return (
     <>
     <div className="main_staff">
-    <div className="button">
+    {/* <div className="button">
             <div className="Home">Home</div>
             <div className="line"></div>
             <div className="Aboutus">TeachingStaff</div>
-           </div>
+           </div> */}
     </div>
     <h1>Our Teaching Staff</h1>
     <div className="main_box">

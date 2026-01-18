@@ -18,11 +18,11 @@ const Freshar = () => {
              
      <div className="text">
              
-             <div className="button">
+             {/* <div className="button">
             <div className="Home">Home</div>
               <div className="line"></div>
               <div className="Aboutus">Freshars</div>
-              </div>
+              </div> */}
               </div>
            </div>
            <div className="heading">

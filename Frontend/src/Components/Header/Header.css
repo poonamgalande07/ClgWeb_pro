@@ -1,9 +1,4 @@
-
-
-
-
-
-  nav {
+nav {
   width: 100%;
   color: #fff;
   padding: 0px;
@@ -29,30 +24,38 @@
 }
 
 nav  .name {
+  /* width: 200px; */
+  /* height: 100px; */
   display: flex;
   align-items: center;
+  /* margin-right: 100px; */
+  gap: 10px;
+
 
 }
 
 nav .name  .logo {
-  width: 50px;
+  width: 40px;
   height: auto;
+  /* margin-right: 50px; */
 }
 
 .text {
+  width: 50px;
   color: #f1e3e3;
-  margin-left: 10px;
+  margin-right: 60px;
+
 }
 
 .college {
-  font-size: 25px;
+  font-size: 19px;
   font-weight: bold;
   margin: 0;
 
 }
 
 .location {
-  font-size: 17px;
+  font-size: 15px;
   margin: 0;
   top: 2px;
   letter-spacing: 1px;
@@ -125,7 +128,7 @@ ul li:hover .Staff_box {
 .Staff_box a {
   display: flex;
   align-items: center;
-  font-size: 19px;
+  font-size: 18px;
   color: black;
   padding: 10px 10px;
   transition: 0.5s ease;
@@ -166,7 +169,7 @@ nav ul li a:hover {
 
 .user-name-btn {
   background-color: blueviolet;
-
+  margin-left: 66px;
   padding: 15px 20px;
   font-size: 20px;
   letter-spacing: 1px;

@@ -179,11 +179,11 @@ const FreeCourses = () => {
       <div className="wallpaper">
       <div className="text">
            <h1></h1>
-           <div className="button">
+           {/* <div className="button">
             <div className="Home">Home</div>
             <div className="line"></div>
             <div className="Aboutus">Free Courses</div>
-           </div>
+           </div> */}
            
         </div>
         

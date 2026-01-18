@@ -25,7 +25,7 @@ const createUser = async (userData) => {
 const findUserById = async (userId) => {
     try {
         const user = await User.findById(userId)
-            .populate('details')  // ✅ Populating details
+            .populate('details')  //  Populating details
             .populate('reviews')  
             .populate('ratings');
 
@@ -74,7 +74,7 @@ const getUserProfileByToken = async (token) => {
 const getAllUsers = async () => {
     try {
         const users = await User.find()
-            .populate('details')  // ✅ Populating details
+            .populate('details')  //  Populating details
             .populate('reviews')  
             .populate('ratings');
         return users;

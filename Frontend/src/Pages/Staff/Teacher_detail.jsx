@@ -85,11 +85,11 @@ const Teacher_detail = () => {
         <div className="wallpaper">
       <div className="text">
            <h1></h1>
-           <div className="button">
+           {/* <div className="button">
             <div className="Home">Home</div>
             <div className="line"></div>
             <div className="Aboutus">Teachers Details</div>
-           </div>
+           </div> */}
            </div>
            
         </div>

@@ -13,11 +13,11 @@ const Facilities = () => {
     <div className="cintainer_box">
     <div className="text">
            <h1></h1>
-           <div className="button">
+           {/* <div className="button">
             <div className="Home">Home</div>
             <div className="line"></div>
             <div className="Aboutus">Facilities</div>
-           </div>
+           </div> */}
            
         </div>
     </div>

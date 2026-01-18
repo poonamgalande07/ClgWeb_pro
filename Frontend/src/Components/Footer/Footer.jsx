@@ -44,7 +44,7 @@ const Footer = () => {
           <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam, laudantium?</p>
           <div className="search">
             <input type="text" placeholder="Your email" />
-            <button className="signup_btn">Signup</button>
+            {/* <button className="signup_btn">Signup</button> */}
           </div>
         </div>
       </div>

@@ -15,11 +15,11 @@ const Gathering = () => {
       <div className="wallpaper-container">
       <div className="text">
              
-               <div className="button">
+               {/* <div className="button">
               <div className="Home">Home</div>
                 <div className="line"></div>
                 <div className="Aboutus">Gatharing</div>
-                </div>
+                </div> */}
        </div>
         {/* <div className="overlay-text">Welcome to Gathering</div> */}
       </div>

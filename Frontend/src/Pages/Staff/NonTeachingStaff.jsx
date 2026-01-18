@@ -49,11 +49,11 @@ const NonTeachingStaff = () => {
   return (
     <>
       <div className="main_staff">
-        <div className="button">
+        {/* <div className="button">
           <div className="Home">Home</div>
           <div className="line"></div>
           <div className="Aboutus">NonTeachingStaff</div>
-        </div>
+        </div> */}
       </div>
       <h1>Our  NonTeachingStaff</h1>
       <div className="main_non">
